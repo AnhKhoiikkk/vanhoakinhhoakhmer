@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Văn Hóa Kinh - Hoa - Khmer</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#fff0f5;
+    color:#333;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background:#ff6fa7;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.menu{
+    list-style:none;
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.menu a:hover{
+    text-decoration:underline;
+}
+
+.user{
+    color:yellow;
+    font-weight:bold;
+}
+
+/* ===== HERO ===== */
+.hero{
+    background:linear-gradient(to right,#ff9ccf,#ffd9ec);
+    padding:90px 20px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+/* ===== CARD ===== */
+.card-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:70px 8%;
+    flex-wrap:wrap;
+}
+
+.culture-card{
+    background:white;
+    width:330px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    transition:0.4s;
+}
+
+.culture-card:hover{
+    transform:translateY(-10px);
+}
+
+.culture-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.culture-card h2{
+    color:#cc0066;
+    padding:15px 20px 5px;
+}
+
+.culture-card p{
+    padding:0 20px 15px;
+    line-height:1.6;
+}
+
+/* ===== ABOUT ===== */
+.about{
+    padding:70px 12%;
+    background:white;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#ff6fa7;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ===== MODAL LOGIN REGISTER ===== */
+.modal{
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+    background:white;
+    width:350px;
+    margin:120px auto;
+    padding:30px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.modal-content input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+}
+
+.modal-content button{
+    padding:10px 20px;
+    border:none;
+    background:#ff6fa7;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Văn Hóa Việt Nam</div>
+
+    <ul class="menu">
+        <li><a href="#home">Trang chủ</a></li>
+        <li><a href="#dan-toc">Dân tộc</a></li>
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+
+        <li><a onclick="openRegister()">Đăng ký</a></li>
+        <li><a onclick="openLogin()">Đăng nhập</a></li>
+        <li><a onclick="logout()">Đăng xuất</a></li>
+
+        <li class="user" id="user"></li>
+    </ul>
+</nav>
+
+<!-- ✅ HERO -->
+<section id="home" class="hero">
+    <h1>Văn Hóa Dân Tộc Kinh - Hoa - Khmer</h1>
+    <p>Ba sắc màu – Một bản sắc – Một Việt Nam thống nhất</p>
+</section>
+
+<!-- ✅ CARD DÂN TỘC -->
+<section id="dan-toc" class="card-container">
+
+    <!-- KINH -->
+    <div class="culture-card">
+        <img src="https://static.wixstatic.com/media/41a9b2_33264a62eba94933882a02c868d01a05~mv2.png">
+        <h2>Dân tộc Kinh</h2>
+        <p>
+            Dân tộc Kinh là dân tộc chiếm số lượng đông nhất Việt Nam, gắn liền với nền văn minh lúa nước.
+            Văn hóa tiêu biểu với đình làng, lễ hội truyền thống, Tết Nguyên Đán, áo dài, dân ca quan họ.
+        </p>
+    </div>
+
+    <!-- HOA -->
+    <div class="culture-card">
+        <img src="https://imgnvsk.vnanet.vn/MediaUpload/Medium/2024/02/28/dan-toc-hoa-128-13-45-27.jpg">
+        <h2>Dân tộc Hoa</h2>
+        <p>
+            Người Hoa nổi bật với tinh thần kinh doanh, thương mại và các lễ hội đặc sắc như Nguyên Tiêu,
+            múa lân – sư – rồng, kiến trúc chùa chiền cổ kính.
+        </p>
+    </div>
+
+    <!-- KHMER -->
+    <div class="culture-card">
+        <img src="https://imgcdn.tapchicongthuong.vn/tcct-media/21/4/2/dan_toc_khmer.jpg">
+        <h2>Dân tộc Khmer</h2>
+        <p>
+            Văn hóa Khmer gắn liền với Phật giáo Nam tông, các lễ hội Oóc Om Bóc, Chol Chnam Thmay
+            và hệ thống chùa chiền Nam Bộ độc đáo.
+        </p>
+    </div>
+
+</section>
+
+<!-- ✅ GIỚI THIỆU -->
+<section id="gioi-thieu" class="about">
+    <h2>Ý nghĩa của văn hóa dân tộc</h2>
+    <p>
+        Văn hóa Kinh – Hoa – Khmer tạo nên sự đa dạng, giàu bản sắc của văn hóa Việt Nam.
+        Việc gìn giữ và phát huy giá trị ấy là trách nhiệm của thế hệ hôm nay.
+    </p>
+</section>
+
+<!-- ✅ FOOTER -->
+<footer>
+    <p>Anh Khôi - Quốc Bảo - Trung Dũng - Website văn hóa dân tộc Kinh - Hoa - Khmer</p>
+</footer>
+
+<!-- ===== MODAL ĐĂNG KÝ ===== -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <h3>Đăng ký</h3>
+        <input id="regUser" placeholder="Tài khoản">
+        <input id="regPass" type="password" placeholder="Mật khẩu">
+        <button onclick="register()">Đăng ký</button>
+        <p id="regMsg"></p>
+        <br>
+        <button onclick="closeRegister()">Đóng</button>
+    </div>
+</div>
+
+<!-- ===== MODAL ĐĂNG NHẬP ===== -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <h3>Đăng nhập</h3>
+        <input id="logUser" placeholder="Tài khoản">
+        <input id="logPass" type="password" placeholder="Mật khẩu">
+        <button onclick="login()">Đăng nhập</button>
+        <p id="logMsg"></p>
+        <br>
+        <button onclick="closeLogin()">Đóng</button>
+    </div>
+</div>
+
+<script>
+function openRegister(){ document.getElementById("registerModal").style.display="block"; }
+function closeRegister(){ document.getElementById("registerModal").style.display="none"; }
+
+function openLogin(){ document.getElementById("loginModal").style.display="block"; }
+function closeLogin(){ document.getElementById("loginModal").style.display="none"; }
+
+function register(){
+    let u=document.getElementById("regUser").value;
+    let p=document.getElementById("regPass").value;
+    localStorage.setItem(u,p);
+    document.getElementById("regMsg").innerText="Đăng ký thành công!";
+}
+
+function login(){
+    let u=document.getElementById("logUser").value;
+    let p=document.getElementById("logPass").value;
+    let check=localStorage.getItem(u);
+
+    if(p===check){
+        document.getElementById("user").innerText="Xin chào, "+u;
+        closeLogin();
+    }else{
+        document.getElementById("logMsg").innerText="Sai tài khoản hoặc mật khẩu!";
+    }
+}
+
+function logout(){
+    document.getElementById("user").innerText="";
+    alert("Đã đăng xuất!");
+}
+</script>
+
+</body>
+</html>
